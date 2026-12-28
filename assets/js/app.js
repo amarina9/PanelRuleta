@@ -34,23 +34,41 @@ const btnSiguiente = document.getElementById("btn-siguiente");
 const btnRevelar = document.getElementById("btn-revelar");
 const btnSolucionar = document.getElementById("btn-solucionar");
 const btnReiniciar = document.getElementById("btn-reiniciar");
+const btnVerSolucion = document.getElementById("btn-ver-solucion");
+
+const overlaySolucion = document.getElementById("overlay-solucion");
+const overlayCategoria = document.getElementById("overlay-categoria");
+const overlayFrase = document.getElementById("overlay-frase");
 
 async function cargarPaneles() {
-  const resp = await fetch("./paneles/paneles.json", { cache: "no-store" });
-  const datos = await resp.json();
-  estado.paneles = datos.paneles || [];
-  estado.indicePanel = 0;
+  try {
+    const resp = await fetch("./paneles/paneles.json", { cache: "no-store" });
+    if (!resp.ok) {
+      throw new Error(`HTTP ${resp.status} al cargar paneles.json`);
+    }
+    const datos = await resp.json();
+    estado.paneles = datos.paneles || [];
+    estado.indicePanel = 0;
 
-  const avisos = [];
-  estado.paneles.forEach((p) => {
-    avisos.push(...validarPanel(p));
-  });
-  if (avisos.length) {
-    console.warn("Avisos de validación de paneles:\n" + avisos.join("\n"));
+    const avisos = [];
+    estado.paneles.forEach((p) => {
+      avisos.push(...validarPanel(p));
+    });
+    if (avisos.length) {
+      console.warn("Avisos de validación de paneles:\n" + avisos.join("\n"));
+      mostrarMensaje(
+        `⚠ ${avisos.length} aviso(s) en los paneles. Revisa la consola.`,
+        "error"
+      );
+    }
+  } catch (err) {
+    console.error("Error cargando paneles:", err);
+    elCategoria.textContent = "Error";
     mostrarMensaje(
-      `⚠ ${avisos.length} aviso(s) en los paneles. Revisa la consola.`,
+      "No se pudo cargar la biblioteca de paneles: " + err.message,
       "error"
     );
+    throw err;
   }
 }
 
@@ -82,6 +100,7 @@ function renderizarTodo() {
   estado.letrasUsadas = new Set();
   estado.revelando = false;
   limpiarMensaje();
+  ocultarOverlaySolucion();
   actualizarBotones();
 }
 
@@ -92,6 +111,19 @@ function actualizarBotones() {
   btnRevelar.disabled = estado.revelando;
   btnSolucionar.disabled = estado.revelando;
   btnReiniciar.disabled = estado.revelando;
+  btnVerSolucion.disabled = estado.revelando;
+}
+
+function mostrarOverlaySolucion() {
+  const panel = panelActual();
+  if (!panel) return;
+  overlayCategoria.textContent = panel.categoria;
+  overlayFrase.textContent = panel.filas.filter((f) => f && f.trim()).join(" ");
+  overlaySolucion.hidden = false;
+}
+
+function ocultarOverlaySolucion() {
+  overlaySolucion.hidden = true;
 }
 
 async function revelarSeleccionada() {
@@ -148,7 +180,7 @@ async function solucionarPanel() {
   actualizarBotones();
   limpiarMensaje();
 
-  await revelarSecuencial(pendientes, 110, 20);
+  await revelarSecuencial(pendientes, 120, 15);
 
   letrasPend.forEach((l) => {
     marcarUsada(l);
@@ -188,6 +220,7 @@ function reiniciarPanel() {
   estado.letrasUsadas = new Set();
   estado.revelando = false;
   limpiarMensaje();
+  ocultarOverlaySolucion();
   actualizarBotones();
 }
 
@@ -198,6 +231,28 @@ function conectarEventos() {
   btnSiguiente.addEventListener("click", irASiguiente);
   btnAleatorio.addEventListener("click", irAAleatorio);
   btnReiniciar.addEventListener("click", reiniciarPanel);
+
+  // Overlay solución: mantener pulsado
+  btnVerSolucion.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    mostrarOverlaySolucion();
+  });
+  btnVerSolucion.addEventListener("pointerup", ocultarOverlaySolucion);
+  btnVerSolucion.addEventListener("pointercancel", ocultarOverlaySolucion);
+  btnVerSolucion.addEventListener("pointerleave", ocultarOverlaySolucion);
+
+  // Accesibilidad teclado
+  btnVerSolucion.addEventListener("keydown", (e) => {
+    if (e.key === " " || e.key === "Enter") {
+      e.preventDefault();
+      mostrarOverlaySolucion();
+    }
+  });
+  btnVerSolucion.addEventListener("keyup", (e) => {
+    if (e.key === " " || e.key === "Enter") {
+      ocultarOverlaySolucion();
+    }
+  });
 }
 
 async function iniciar() {
