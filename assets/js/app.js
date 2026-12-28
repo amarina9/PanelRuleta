@@ -23,6 +23,8 @@ const estado = {
   revelando: false,
 };
 
+let temporizadorSolucion = null;
+
 const elCategoria = document.getElementById("categoria");
 const elNumeracion = document.getElementById("numeracion");
 const elPanel = document.getElementById("panel");
@@ -120,10 +122,22 @@ function mostrarOverlaySolucion() {
   overlayCategoria.textContent = panel.categoria;
   overlayFrase.textContent = panel.filas.filter((f) => f && f.trim()).join(" ");
   overlaySolucion.hidden = false;
+
+  if (temporizadorSolucion) {
+    clearTimeout(temporizadorSolucion);
+  }
+  temporizadorSolucion = setTimeout(() => {
+    overlaySolucion.hidden = true;
+    temporizadorSolucion = null;
+  }, 2000);
 }
 
 function ocultarOverlaySolucion() {
   overlaySolucion.hidden = true;
+  if (temporizadorSolucion) {
+    clearTimeout(temporizadorSolucion);
+    temporizadorSolucion = null;
+  }
 }
 
 async function revelarSeleccionada() {
@@ -231,28 +245,7 @@ function conectarEventos() {
   btnSiguiente.addEventListener("click", irASiguiente);
   btnAleatorio.addEventListener("click", irAAleatorio);
   btnReiniciar.addEventListener("click", reiniciarPanel);
-
-  // Overlay solución: mantener pulsado
-  btnVerSolucion.addEventListener("pointerdown", (e) => {
-    e.preventDefault();
-    mostrarOverlaySolucion();
-  });
-  btnVerSolucion.addEventListener("pointerup", ocultarOverlaySolucion);
-  btnVerSolucion.addEventListener("pointercancel", ocultarOverlaySolucion);
-  btnVerSolucion.addEventListener("pointerleave", ocultarOverlaySolucion);
-
-  // Accesibilidad teclado
-  btnVerSolucion.addEventListener("keydown", (e) => {
-    if (e.key === " " || e.key === "Enter") {
-      e.preventDefault();
-      mostrarOverlaySolucion();
-    }
-  });
-  btnVerSolucion.addEventListener("keyup", (e) => {
-    if (e.key === " " || e.key === "Enter") {
-      ocultarOverlaySolucion();
-    }
-  });
+  btnVerSolucion.addEventListener("click", mostrarOverlaySolucion);
 }
 
 async function iniciar() {
