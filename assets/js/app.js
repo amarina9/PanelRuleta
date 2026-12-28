@@ -181,3 +181,12 @@ async function iniciar() {
 }
 
 document.addEventListener("DOMContentLoaded", iniciar);
+
+// Registro del service worker (PWA / offline)
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .catch((err) => console.warn("SW no registrado:", err));
+  });
+}
