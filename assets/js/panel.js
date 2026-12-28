@@ -128,3 +128,27 @@ export function letrasPendientesUnicas() {
   casillasPendientes().forEach((c) => set.add(c.dataset.letra));
   return set;
 }
+
+
+/**
+ * Valida que un panel cumple las capacidades por fila.
+ * Devuelve un array de avisos (vacío si todo OK).
+ * @param {{id: string, filas: string[]}} panel
+ * @returns {string[]}
+ */
+export function validarPanel(panel) {
+  const avisos = [];
+  if (!panel.filas || panel.filas.length !== 4) {
+    avisos.push(`Panel ${panel.id}: debe tener exactamente 4 filas.`);
+    return avisos;
+  }
+  panel.filas.forEach((fila, i) => {
+    const len = (fila || "").length;
+    if (len > CAPACIDAD_FILAS[i]) {
+      avisos.push(
+        `Panel ${panel.id}, fila ${i + 1}: "${fila}" tiene ${len} caracteres (máx ${CAPACIDAD_FILAS[i]}).`
+      );
+    }
+  });
+  return avisos;
+}
