@@ -1,10 +1,29 @@
-// app.js — Fase 1: carga de paneles y render estático
-// La interactividad completa llega en fases posteriores.
+// app.js — orquestación: carga de paneles, estado global, eventos
+
+import { renderizarPanel, casillasDeLetra, normalizar } from "./panel.js";
+import {
+  renderizarTeclado,
+  getLetraSeleccionada,
+  marcarUsada,
+  limpiarTeclado,
+} from "./teclado.js";
+import { revelarSecuencial } from "./animacion.js";
 
 const estado = {
   paneles: [],
   indicePanel: 0,
+  letrasUsadas: new Set(),
+  revelando: false,
 };
+
+const elCategoria = document.getElementById("categoria");
+const elPanel = document.getElementById("panel");
+const elTeclado = document.getElementById("teclado");
+const elMensaje = document.getElementById("mensaje");
+const btnAnterior = document.getElementById("btn-anterior");
+const btnSiguiente = document.getElementById("btn-siguiente");
+const btnRevelar = document.getElementById("btn-revelar");
+const btnReiniciar = document.getElementById("btn-reiniciar");
 
 async function cargarPaneles() {
   const resp = await fetch("./paneles/paneles.json", { cache: "no-store" });
@@ -13,62 +32,113 @@ async function cargarPaneles() {
   estado.indicePanel = 0;
 }
 
-async function iniciar() {
-  await cargarPaneles();
-  renderizarTodo();
+function panelActual() {
+  return estado.paneles[estado.indicePanel];
+}
+
+function mostrarMensaje(texto, tipo = "") {
+  elMensaje.textContent = texto;
+  elMensaje.className = "mensaje" + (tipo ? " " + tipo : "");
+}
+
+function limpiarMensaje() {
+  elMensaje.textContent = "";
+  elMensaje.className = "mensaje";
 }
 
 function renderizarTodo() {
-  const panel = estado.paneles[estado.indicePanel];
+  const panel = panelActual();
   if (!panel) return;
 
-  document.getElementById("categoria").textContent = panel.categoria;
-  renderizarPanel(panel);
-  renderizarTeclado();
+  elCategoria.textContent = panel.categoria;
+  renderizarPanel(elPanel, panel);
+  renderizarTeclado(elTeclado, () => {
+    // Al seleccionar una letra, limpiamos mensajes previos
+    limpiarMensaje();
+  });
+
+  estado.letrasUsadas = new Set();
+  estado.revelando = false;
+  limpiarMensaje();
+  actualizarBotones();
 }
 
-function renderizarPanel(panel) {
-  const cont = document.getElementById("panel");
-  cont.innerHTML = "";
-
-  panel.filas.forEach((fila) => {
-    const divFila = document.createElement("div");
-    divFila.className = "fila";
-
-    if (!fila || fila.trim() === "") {
-      divFila.classList.add("vacia");
-    } else {
-      for (const car of fila) {
-        const divCasilla = document.createElement("div");
-        if (car === " ") {
-          divCasilla.className = "casilla espacio";
-        } else {
-          divCasilla.className = "casilla letra";
-          divCasilla.dataset.letra = car.toUpperCase();
-          divCasilla.textContent = car;
-        }
-        divFila.appendChild(divCasilla);
-      }
-    }
-
-    cont.appendChild(divFila);
-  });
+function actualizarBotones() {
+  btnAnterior.disabled = estado.revelando;
+  btnSiguiente.disabled = estado.revelando;
+  btnRevelar.disabled = estado.revelando;
+  btnReiniciar.disabled = estado.revelando;
 }
 
-function renderizarTeclado() {
-  const letras = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("");
-  const vocales = new Set(["A", "E", "I", "O", "U"]);
-  const cont = document.getElementById("teclado");
-  cont.innerHTML = "";
+async function revelarSeleccionada() {
+  if (estado.revelando) return;
 
-  letras.forEach((letra) => {
-    const boton = document.createElement("button");
-    boton.className = "tecla" + (vocales.has(letra) ? " vocal" : "");
-    boton.textContent = letra;
-    boton.dataset.letra = letra;
-    // Sin listener en Fase 1: todavía no hay interactividad.
-    cont.appendChild(boton);
-  });
+  const letra = getLetraSeleccionada();
+  if (!letra) {
+    mostrarMensaje("Selecciona una letra primero.", "error");
+    return;
+  }
+  if (estado.letrasUsadas.has(letra)) {
+    mostrarMensaje(`La letra ${letra} ya está revelada.`, "error");
+    return;
+  }
+
+  const casillas = casillasDeLetra(normalizar(letra));
+
+  if (casillas.length === 0) {
+    // No está en el panel: mensaje de error y marcamos como usada
+    mostrarMensaje(`La letra ${letra} no está en el panel.`, "error");
+    marcarUsada(letra);
+    estado.letrasUsadas.add(letra);
+    return;
+  }
+
+  // Revelado secuencial
+  estado.revelando = true;
+  actualizarBotones();
+  limpiarMensaje();
+
+  await revelarSecuencial(casillas, 180);
+
+  marcarUsada(letra);
+  estado.letrasUsadas.add(letra);
+  estado.revelando = false;
+  actualizarBotones();
+
+  mostrarMensaje(`Letra ${letra} revelada (${casillas.length} casilla${casillas.length > 1 ? "s" : ""}).`, "ok");
+}
+
+function irAAnterior() {
+  estado.indicePanel =
+    (estado.indicePanel - 1 + estado.paneles.length) % estado.paneles.length;
+  renderizarTodo();
+}
+
+function irASiguiente() {
+  estado.indicePanel = (estado.indicePanel + 1) % estado.paneles.length;
+  renderizarTodo();
+}
+
+function reiniciarPanel() {
+  renderizarPanel(elPanel, panelActual());
+  limpiarTeclado();
+  estado.letrasUsadas = new Set();
+  estado.revelando = false;
+  limpiarMensaje();
+  actualizarBotones();
+}
+
+function conectarEventos() {
+  btnRevelar.addEventListener("click", revelarSeleccionada);
+  btnAnterior.addEventListener("click", irAAnterior);
+  btnSiguiente.addEventListener("click", irASiguiente);
+  btnReiniciar.addEventListener("click", reiniciarPanel);
+}
+
+async function iniciar() {
+  await cargarPaneles();
+  conectarEventos();
+  renderizarTodo();
 }
 
 document.addEventListener("DOMContentLoaded", iniciar);
