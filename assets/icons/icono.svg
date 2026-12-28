@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14306b"/>
+      <stop offset="100%" stop-color="#06122e"/>
+    </linearGradient>
+    <linearGradient id="casilla" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8fd0ff"/>
+      <stop offset="45%" stop-color="#2a7ae0"/>
+      <stop offset="100%" stop-color="#0a3a9e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#fondo)"/>
+  <rect x="56" y="96" width="400" height="320" rx="36" fill="#c9c4bc" stroke="#f4c542" stroke-width="14"/>
+  <rect x="96" y="140" width="320" height="232" rx="20" fill="#ffffff"/>
+  <!-- fila 1 -->
+  <rect x="120" y="160" width="56" height="60" rx="10" fill="url(#casilla)" stroke="#222" stroke-width="5"/>
+  <rect x="184" y="160" width="56" height="60" rx="10" fill="url(#casilla)" stroke="#222" stroke-width="5"/>
+  <rect x="248" y="160" width="56" height="60" rx="10" fill="url(#casilla)" stroke="#222" stroke-width="5"/>
+  <rect x="312" y="160" width="56" height="60" rx="10" fill="url(#casilla)" stroke="#222" stroke-width="5"/>
+  <!-- fila 2 -->
+  <rect x="120" y="228" width="56" height="60" rx="10" fill="url(#casilla)" stroke="#222" stroke-width="5"/>
+  <rect x="184" y="228" width="56" height="60" rx="10" fill="#ffffff" stroke="#222" stroke-width="5"/>
+  <rect x="248" y="228" width="56" height="60" rx="10" fill="url(#casilla)" stroke="#222" stroke-width="5"/>
+  <rect x="312" y="228" width="56" height="60" rx="10" fill="url(#casilla)" stroke="#222" stroke-width="5"/>
+  <!-- fila 3 -->
+  <rect x="120" y="296" width="56" height="60" rx="10" fill="url(#casilla)" stroke="#222" stroke-width="5"/>
+  <rect x="184" y="296" width="56" height="60" rx="10" fill="url(#casilla)" stroke="#222" stroke-width="5"/>
+  <rect x="248" y="296" width="56" height="60" rx="10" fill="#ffffff" stroke="#222" stroke-width="5"/>
+  <rect x="312" y="296" width="56" height="60" rx="10" fill="url(#casilla)" stroke="#222" stroke-width="5"/>
+</svg>
