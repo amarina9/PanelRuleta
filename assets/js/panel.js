@@ -107,3 +107,24 @@ export function normalizar(car) {
   const base = mayus.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   return base;
 }
+
+/**
+ * Devuelve todas las casillas de letra que aún no han sido reveladas,
+ * en orden visual (fila por fila, de izquierda a derecha).
+ * @returns {HTMLElement[]}
+ */
+export function casillasPendientes() {
+  return Array.from(document.querySelectorAll("#panel .casilla.letra")).filter(
+    (c) => !c.classList.contains("revelada")
+  );
+}
+
+/**
+ * Devuelve las letras normalizadas únicas presentes en las casillas pendientes.
+ * @returns {Set<string>}
+ */
+export function letrasPendientesUnicas() {
+  const set = new Set();
+  casillasPendientes().forEach((c) => set.add(c.dataset.letra));
+  return set;
+}
