@@ -98,7 +98,7 @@ async function revelarSeleccionada() {
   actualizarBotones();
   limpiarMensaje();
 
-  await revelarSecuencial(casillas, 180);
+  await revelarSecuencial(casillas, 600, 120);
 
   marcarUsada(letra);
   estado.letrasUsadas.add(letra);
