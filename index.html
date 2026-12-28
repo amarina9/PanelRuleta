@@ -32,6 +32,7 @@
     <button id="btn-anterior" class="boton secundario" disabled>← Anterior</button>
     <button id="btn-aleatorio" class="boton secundario" disabled>🎲 Aleatorio</button>
     <button id="btn-solucionar" class="boton secundario" disabled>Solucionar panel</button>
+    <button id="btn-ver-solucion" class="boton secundario" disabled>👁 Solución</button>
     <button id="btn-siguiente" class="boton secundario" disabled>Siguiente →</button>
     <button id="btn-reiniciar" class="boton secundario" disabled>Reiniciar panel</button>
   </section>
@@ -39,6 +40,11 @@
   <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
 
   <footer class="pie">Panel digital · v0.1</footer>
+
+  <div id="overlay-solucion" class="overlay-solucion" hidden>
+    <div class="overlay-solucion-categoria" id="overlay-categoria"></div>
+    <div class="overlay-solucion-frase" id="overlay-frase"></div>
+  </div>
 
   <script type="module" src="./assets/js/app.js"></script>
 </body>
