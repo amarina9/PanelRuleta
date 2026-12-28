@@ -148,7 +148,7 @@ async function solucionarPanel() {
   actualizarBotones();
   limpiarMensaje();
 
-  await revelarSecuencial(pendientes, 220, 40);
+  await revelarSecuencial(pendientes, 110, 20);
 
   letrasPend.forEach((l) => {
     marcarUsada(l);
