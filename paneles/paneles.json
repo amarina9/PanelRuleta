@@ -1,0 +1,24 @@
+{
+  "paneles": [
+    {
+      "id": "panel-001",
+      "categoria": "Refrán",
+      "filas": [
+        "A QUIEN",
+        "MADRUGA DIOS",
+        "LE AYUDA",
+        ""
+      ]
+    },
+    {
+      "id": "panel-002",
+      "categoria": "Actriz",
+      "filas": [
+        "",
+        "PENELOPE",
+        "CRUZ",
+        ""
+      ]
+    }
+  ]
+}
