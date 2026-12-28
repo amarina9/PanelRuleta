@@ -2,10 +2,33 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Panel Ruleta</title>
+  <link rel="stylesheet" href="./assets/css/estilos.css">
 </head>
 <body>
-  <h1>Panel Ruleta</h1>
-  <p>Prueba de despliegue funcionando.</p>
+
+  <header class="cabecera">
+    <h1 id="categoria" class="categoria">Cargando…</h1>
+  </header>
+
+  <main>
+    <section id="panel" class="panel" aria-label="Panel de la ruleta"></section>
+  </main>
+
+  <section id="teclado" class="teclado" aria-label="Teclado de letras"></section>
+
+  <section class="controles">
+    <button id="btn-anterior" class="boton secundario" disabled>← Anterior</button>
+    <button id="btn-revelar" class="boton" disabled>Revelar</button>
+    <button id="btn-siguiente" class="boton secundario" disabled>Siguiente →</button>
+    <button id="btn-reiniciar" class="boton secundario" disabled>Reiniciar panel</button>
+  </section>
+
+  <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+
+  <footer class="pie">Panel digital · v0.1</footer>
+
+  <script src="./assets/js/app.js"></script>
 </body>
 </html>
