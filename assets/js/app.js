@@ -1,6 +1,12 @@
 // app.js — orquestación: carga de paneles, estado global, eventos
 
-import { renderizarPanel, casillasDeLetra, normalizar } from "./panel.js";
+import {
+  renderizarPanel,
+  casillasDeLetra,
+  normalizar,
+  casillasPendientes,
+  letrasPendientesUnicas,
+} from "./panel.js";
 import {
   renderizarTeclado,
   getLetraSeleccionada,
@@ -23,6 +29,7 @@ const elMensaje = document.getElementById("mensaje");
 const btnAnterior = document.getElementById("btn-anterior");
 const btnSiguiente = document.getElementById("btn-siguiente");
 const btnRevelar = document.getElementById("btn-revelar");
+const btnSolucionar = document.getElementById("btn-solucionar");
 const btnReiniciar = document.getElementById("btn-reiniciar");
 
 async function cargarPaneles() {
@@ -53,7 +60,6 @@ function renderizarTodo() {
   elCategoria.textContent = panel.categoria;
   renderizarPanel(elPanel, panel);
   renderizarTeclado(elTeclado, () => {
-    // Al seleccionar una letra, limpiamos mensajes previos
     limpiarMensaje();
   });
 
@@ -67,6 +73,7 @@ function actualizarBotones() {
   btnAnterior.disabled = estado.revelando;
   btnSiguiente.disabled = estado.revelando;
   btnRevelar.disabled = estado.revelando;
+  btnSolucionar.disabled = estado.revelando;
   btnReiniciar.disabled = estado.revelando;
 }
 
@@ -86,14 +93,12 @@ async function revelarSeleccionada() {
   const casillas = casillasDeLetra(normalizar(letra));
 
   if (casillas.length === 0) {
-    // No está en el panel: mensaje de error y marcamos como usada
     mostrarMensaje(`La letra ${letra} no está en el panel.`, "error");
     marcarUsada(letra);
     estado.letrasUsadas.add(letra);
     return;
   }
 
-  // Revelado secuencial
   estado.revelando = true;
   actualizarBotones();
   limpiarMensaje();
@@ -105,7 +110,40 @@ async function revelarSeleccionada() {
   estado.revelando = false;
   actualizarBotones();
 
-  mostrarMensaje(`Letra ${letra} revelada (${casillas.length} casilla${casillas.length > 1 ? "s" : ""}).`, "ok");
+  mostrarMensaje(
+    `Letra ${letra} revelada (${casillas.length} casilla${casillas.length > 1 ? "s" : ""}).`,
+    "ok"
+  );
+}
+
+async function solucionarPanel() {
+  if (estado.revelando) return;
+
+  const pendientes = casillasPendientes();
+  if (pendientes.length === 0) {
+    mostrarMensaje("El panel ya está completamente revelado.", "ok");
+    return;
+  }
+
+  const letrasPend = letrasPendientesUnicas();
+
+  estado.revelando = true;
+  actualizarBotones();
+  limpiarMensaje();
+
+  // Revelado rápido de todo lo que queda
+  await revelarSecuencial(pendientes, 220, 40);
+
+  // Marcar como usadas todas las letras que estaban pendientes
+  letrasPend.forEach((l) => {
+    marcarUsada(l);
+    estado.letrasUsadas.add(l);
+  });
+
+  estado.revelando = false;
+  actualizarBotones();
+
+  mostrarMensaje("Panel solucionado.", "ok");
 }
 
 function irAAnterior() {
@@ -130,6 +168,7 @@ function reiniciarPanel() {
 
 function conectarEventos() {
   btnRevelar.addEventListener("click", revelarSeleccionada);
+  btnSolucionar.addEventListener("click", solucionarPanel);
   btnAnterior.addEventListener("click", irAAnterior);
   btnSiguiente.addEventListener("click", irASiguiente);
   btnReiniciar.addEventListener("click", reiniciarPanel);
