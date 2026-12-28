@@ -20,9 +20,13 @@
 
   <section id="teclado" class="teclado" aria-label="Teclado de letras"></section>
 
-  <section class="controles">
-    <button id="btn-anterior" class="boton secundario" disabled>← Anterior</button>
+  <div class="accion-principal">
     <button id="btn-revelar" class="boton" disabled>Revelar</button>
+  </div>
+
+  <section class="controles" aria-label="Controles del panel">
+    <button id="btn-anterior" class="boton secundario" disabled>← Anterior</button>
+    <button id="btn-solucionar" class="boton secundario" disabled>Solucionar panel</button>
     <button id="btn-siguiente" class="boton secundario" disabled>Siguiente →</button>
     <button id="btn-reiniciar" class="boton secundario" disabled>Reiniciar panel</button>
   </section>
@@ -31,6 +35,6 @@
 
   <footer class="pie">Panel digital · v0.1</footer>
 
-    <script type="module" src="./assets/js/app.js"></script>
+  <script type="module" src="./assets/js/app.js"></script>
 </body>
 </html>
