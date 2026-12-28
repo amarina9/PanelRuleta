@@ -327,4 +327,24 @@ body {
   .pie {
     display: none;
   }
+
+  /* Numeración del panel (discreta) */
+.numeracion {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: clamp(0.65rem, 1vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--azul-oscuro);
+  opacity: 0.6;
+}
+
+/* En móvil vertical, aún más discreta */
+@media (orientation: portrait) and (max-width: 700px) {
+  .numeracion {
+    font-size: 0.7rem;
+    margin-top: 0.15rem;
+  }
+}
+  
 }
