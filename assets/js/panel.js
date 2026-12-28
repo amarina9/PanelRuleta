@@ -1,35 +1,89 @@
-// panel.js — render del panel y utilidades de casillas
+// panel.js — render del panel con cuadrícula fija (12/14/14/12)
+
+const CAPACIDAD_FILAS = [12, 14, 14, 12];
 
 /**
  * Renderiza las filas del panel en el contenedor indicado.
+ * Cada fila se rellena hasta su capacidad con huecos invisibles,
+ * de modo que las filas quedan alineadas como en el panel de TV.
  * @param {HTMLElement} contenedor
  * @param {{filas: string[]}} panel
  */
 export function renderizarPanel(contenedor, panel) {
   contenedor.innerHTML = "";
 
-  panel.filas.forEach((fila) => {
+  CAPACIDAD_FILAS.forEach((capacidad, i) => {
+    const textoFila = (panel.filas[i] || "").trimEnd();
     const divFila = document.createElement("div");
     divFila.className = "fila";
 
-    if (!fila || fila.trim() === "") {
+    // Si la fila está vacía del todo, la ocultamos (paneles de 2 filas centrales, etc.)
+    if (textoFila.trim() === "") {
       divFila.classList.add("vacia");
-    } else {
-      for (const car of fila) {
-        const divCasilla = document.createElement("div");
-        if (car === " ") {
-          divCasilla.className = "casilla espacio";
-        } else {
-          divCasilla.className = "casilla letra";
-          divCasilla.dataset.letra = normalizar(car);
-          divCasilla.textContent = car;
-        }
-        divFila.appendChild(divCasilla);
+      contenedor.appendChild(divFila);
+      return;
+    }
+
+    // Construimos las casillas reales (letra o espacio)
+    const casillas = [];
+    for (const car of textoFila) {
+      if (car === " ") {
+        casillas.push({ tipo: "espacio" });
+      } else {
+        casillas.push({ tipo: "letra", caracter: car, normalizada: normalizar(car) });
       }
+    }
+
+    if (casillas.length > capacidad) {
+      console.warn(
+        `Fila ${i + 1} excede su capacidad (${casillas.length}/${capacidad}): "${textoFila}"`
+      );
+    }
+
+    // Rellenamos con huecos invisibles hasta la capacidad, repartidos a ambos lados
+    // para centrar el contenido (como en el panel original)
+    const huecosTotales = Math.max(0, capacidad - casillas.length);
+    const huecosIzq = Math.floor(huecosTotales / 2);
+    const huecosDer = huecosTotales - huecosIzq;
+
+    for (let h = 0; h < huecosIzq; h++) {
+      divFila.appendChild(crearHueco());
+    }
+
+    casillas.slice(0, capacidad).forEach((c) => {
+      if (c.tipo === "espacio") {
+        divFila.appendChild(crearEspacio());
+      } else {
+        divFila.appendChild(crearCasillaLetra(c.caracter, c.normalizada));
+      }
+    });
+
+    for (let h = 0; h < huecosDer; h++) {
+      divFila.appendChild(crearHueco());
     }
 
     contenedor.appendChild(divFila);
   });
+}
+
+function crearHueco() {
+  const div = document.createElement("div");
+  div.className = "casilla hueco";
+  return div;
+}
+
+function crearEspacio() {
+  const div = document.createElement("div");
+  div.className = "casilla espacio";
+  return div;
+}
+
+function crearCasillaLetra(caracter, normalizada) {
+  const div = document.createElement("div");
+  div.className = "casilla letra";
+  div.dataset.letra = normalizada;
+  div.textContent = caracter;
+  return div;
 }
 
 /**
@@ -39,31 +93,17 @@ export function renderizarPanel(contenedor, panel) {
  * @returns {HTMLElement[]}
  */
 export function casillasDeLetra(letra) {
-  const variantes = variantesDe(letra);
   return Array.from(document.querySelectorAll("#panel .casilla.letra")).filter(
-    (c) => variantes.has(c.dataset.letra)
+    (c) => c.dataset.letra === letra
   );
 }
 
 /**
  * Normaliza un carácter a su letra base sin acento y en mayúsculas.
- * Los caracteres no alfabéticos se devuelven tal cual.
  */
 export function normalizar(car) {
   const mayus = car.toUpperCase();
-  const base = mayus.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  // La Ñ se descompone en N + tilde, así que la recuperamos:
   if (mayus === "Ñ") return "Ñ";
-  if (base === "N" && mayus === "Ñ") return "Ñ";
+  const base = mayus.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   return base;
-}
-
-/**
- * Conjunto de variantes normalizadas que se consideran la misma letra.
- * Ej: para "A" → {"A"} (ya normalizadas todas a su base).
- * Como normalizamos todo a base, en realidad basta con {"A"}.
- * Mantenemos esta función por claridad y por si queremos añadir casos especiales.
- */
-function variantesDe(letra) {
-  return new Set([letra]);
 }
