@@ -1,7 +1,7 @@
 // sw.js — service worker para Panel Ruleta
 // Cachea estáticos (cache-first) y paneles.json (network-first).
 
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE_ESTATICOS = `panelruleta-estaticos-${VERSION}`;
 const CACHE_PANELES = `panelruleta-paneles-${VERSION}`;
 
