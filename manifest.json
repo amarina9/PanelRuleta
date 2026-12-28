@@ -1,0 +1,26 @@
+{
+  "name": "Panel Ruleta",
+  "short_name": "Panel Ruleta",
+  "description": "Panel digital para La Ruleta de la Suerte",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0a1f4d",
+  "theme_color": "#0a1f4d",
+  "icons": [
+    {
+      "src": "./assets/icons/icono.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icono.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
