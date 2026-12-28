@@ -6,6 +6,7 @@ import {
   normalizar,
   casillasPendientes,
   letrasPendientesUnicas,
+  validarPanel,
 } from "./panel.js";
 import {
   renderizarTeclado,
@@ -23,10 +24,12 @@ const estado = {
 };
 
 const elCategoria = document.getElementById("categoria");
+const elNumeracion = document.getElementById("numeracion");
 const elPanel = document.getElementById("panel");
 const elTeclado = document.getElementById("teclado");
 const elMensaje = document.getElementById("mensaje");
 const btnAnterior = document.getElementById("btn-anterior");
+const btnAleatorio = document.getElementById("btn-aleatorio");
 const btnSiguiente = document.getElementById("btn-siguiente");
 const btnRevelar = document.getElementById("btn-revelar");
 const btnSolucionar = document.getElementById("btn-solucionar");
@@ -37,6 +40,18 @@ async function cargarPaneles() {
   const datos = await resp.json();
   estado.paneles = datos.paneles || [];
   estado.indicePanel = 0;
+
+  const avisos = [];
+  estado.paneles.forEach((p) => {
+    avisos.push(...validarPanel(p));
+  });
+  if (avisos.length) {
+    console.warn("Avisos de validación de paneles:\n" + avisos.join("\n"));
+    mostrarMensaje(
+      `⚠ ${avisos.length} aviso(s) en los paneles. Revisa la consola.`,
+      "error"
+    );
+  }
 }
 
 function panelActual() {
@@ -58,6 +73,7 @@ function renderizarTodo() {
   if (!panel) return;
 
   elCategoria.textContent = panel.categoria;
+  elNumeracion.textContent = `${estado.indicePanel + 1} / ${estado.paneles.length}`;
   renderizarPanel(elPanel, panel);
   renderizarTeclado(elTeclado, () => {
     limpiarMensaje();
@@ -71,6 +87,7 @@ function renderizarTodo() {
 
 function actualizarBotones() {
   btnAnterior.disabled = estado.revelando;
+  btnAleatorio.disabled = estado.revelando;
   btnSiguiente.disabled = estado.revelando;
   btnRevelar.disabled = estado.revelando;
   btnSolucionar.disabled = estado.revelando;
@@ -131,10 +148,8 @@ async function solucionarPanel() {
   actualizarBotones();
   limpiarMensaje();
 
-  // Revelado rápido de todo lo que queda
   await revelarSecuencial(pendientes, 220, 40);
 
-  // Marcar como usadas todas las letras que estaban pendientes
   letrasPend.forEach((l) => {
     marcarUsada(l);
     estado.letrasUsadas.add(l);
@@ -157,6 +172,16 @@ function irASiguiente() {
   renderizarTodo();
 }
 
+function irAAleatorio() {
+  if (estado.paneles.length <= 1) return;
+  let nuevo;
+  do {
+    nuevo = Math.floor(Math.random() * estado.paneles.length);
+  } while (nuevo === estado.indicePanel);
+  estado.indicePanel = nuevo;
+  renderizarTodo();
+}
+
 function reiniciarPanel() {
   renderizarPanel(elPanel, panelActual());
   limpiarTeclado();
@@ -171,6 +196,7 @@ function conectarEventos() {
   btnSolucionar.addEventListener("click", solucionarPanel);
   btnAnterior.addEventListener("click", irAAnterior);
   btnSiguiente.addEventListener("click", irASiguiente);
+  btnAleatorio.addEventListener("click", irAAleatorio);
   btnReiniciar.addEventListener("click", reiniciarPanel);
 }
 
