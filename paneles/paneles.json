@@ -3,22 +3,492 @@
     {
       "id": "panel-001",
       "categoria": "Refrán",
-      "filas": [
-        "A QUIEN",
-        "MADRUGA DIOS",
-        "LE AYUDA",
-        ""
-      ]
+      "filas": ["A QUIEN", "MADRUGA DIOS", "LE AYUDA", ""]
     },
     {
       "id": "panel-002",
-      "categoria": "Actriz",
-      "filas": [
-        "",
-        "PENÉLOPE",
-        "CRUZ",
-        ""
-      ]
+      "categoria": "Persona",
+      "filas": ["", "PENÉLOPE", "CRUZ", ""]
+    },
+    {
+      "id": "panel-003",
+      "categoria": "Frase hecha",
+      "filas": ["MÁS VALE", "PÁJARO EN MANO", "QUE CIENTO", "VOLANDO"]
+    },
+    {
+      "id": "panel-004",
+      "categoria": "Refrán",
+      "filas": ["NO POR MUCHO", "MADRUGAR", "AMANECE", "MÁS TEMPRANO"]
+    },
+    {
+      "id": "panel-005",
+      "categoria": "Lugar",
+      "filas": ["", "LA MANCHA", "", ""]
+    },
+    {
+      "id": "panel-006",
+      "categoria": "Persona",
+      "filas": ["DON QUIJOTE", "DE LA MANCHA", "", ""]
+    },
+    {
+      "id": "panel-007",
+      "categoria": "Cosa",
+      "filas": ["", "EL ESPAÑOL", "", ""]
+    },
+    {
+      "id": "panel-008",
+      "categoria": "Frase hecha",
+      "filas": ["A CABALLO", "REGALADO", "NO LE MIRES", "EL DIENTE"]
+    },
+    {
+      "id": "panel-009",
+      "categoria": "Refrán",
+      "filas": ["PERRO", "LADRADOR POCO", "MORDEDOR", ""]
+    },
+    {
+      "id": "panel-010",
+      "categoria": "Persona",
+      "filas": ["MIGUEL", "DE CERVANTES", "SAAVEDRA", ""]
+    },
+    {
+      "id": "panel-011",
+      "categoria": "Frase de madre",
+      "filas": ["COMO VAYA YO", "Y LO ENCUENTRE", "", ""]
+    },
+    {
+      "id": "panel-012",
+      "categoria": "En el sofá",
+      "filas": ["CINCO", "MINUTOS MÁS Y", "ME LEVANTO", ""]
+    },
+    {
+      "id": "panel-013",
+      "categoria": "Frase de abuela",
+      "filas": ["LLÉVATE UNA", "CHAQUETA POR", "SI REFRESCA", ""]
+    },
+    {
+      "id": "panel-014",
+      "categoria": "Misterio doméstico",
+      "filas": ["LA LAVADORA", "SE TRAGA LOS", "CALCETINES", ""]
+    },
+    {
+      "id": "panel-015",
+      "categoria": "Cosas de vecinos",
+      "filas": ["HABLAR DEL", "TIEMPO EN EL", "ASCENSOR", ""]
+    },
+    {
+      "id": "panel-016",
+      "categoria": "Propósito incumplido",
+      "filas": ["EL LUNES", "EMPIEZO EL", "GIMNASIO", ""]
+    },
+    {
+      "id": "panel-017",
+      "categoria": "Manía muy común",
+      "filas": ["COMPROBAR", "DOS VECES SI", "HE CERRADO", ""]
+    },
+    {
+      "id": "panel-018",
+      "categoria": "En la cocina",
+      "filas": ["EL CAJÓN DE", "LAS BOLSAS DE", "PLÁSTICO", ""]
+    },
+    {
+      "id": "panel-019",
+      "categoria": "Excusa habitual",
+      "filas": ["PERDONA", "ACABO DE VER", "TU MENSAJE", ""]
+    },
+    {
+      "id": "panel-020",
+      "categoria": "Caos doméstico",
+      "filas": ["LA SILLA", "LLENA DE ROPA", "A MEDIO USAR", ""]
+    },
+    {
+      "id": "panel-021",
+      "categoria": "Discusión de pareja",
+      "filas": ["QUIÉN HA", "TOCADO EL", "TERMOSTATO", ""]
+    },
+    {
+      "id": "panel-022",
+      "categoria": "Pequeño drama",
+      "filas": ["QUEDARSE SIN", "PAPEL EN EL", "PEOR MOMENTO", ""]
+    },
+    {
+      "id": "panel-023",
+      "categoria": "Engaño clásico",
+      "filas": ["UNA LATA DE", "GALLETAS CON", "HILOS Y AGUJAS", ""]
+    },
+    {
+      "id": "panel-024",
+      "categoria": "Manía al volante",
+      "filas": ["BAJAR LA", "RADIO PARA", "APARCAR MEJOR", ""]
+    },
+    {
+      "id": "panel-025",
+      "categoria": "Bricolaje casero",
+      "filas": ["SIEMPRE", "SOBRA UN", "TORNILLO AL", "ACABAR"]
+    },
+    {
+      "id": "panel-026",
+      "categoria": "Comienzo de novela",
+      "filas": ["EN UN LUGAR", "DE LA MANCHA", "", ""]
+    },
+    {
+      "id": "panel-027",
+      "categoria": "Hecho histórico",
+      "filas": ["LA CAÍDA", "DEL MURO", "DE BERLÍN", ""]
+    },
+    {
+      "id": "panel-028",
+      "categoria": "Frase de película",
+      "filas": ["SIEMPRE NOS", "QUEDARÁ PARÍS", "", ""]
+    },
+    {
+      "id": "panel-029",
+      "categoria": "Película española",
+      "filas": ["MUJERES AL", "BORDE DE UN", "ATAQUE DE", "NERVIOS"]
+    },
+    {
+      "id": "panel-030",
+      "categoria": "Cuadro y museo",
+      "filas": ["EL GUERNICA", "ESTÁ EN EL", "REINA SOFÍA", ""]
+    },
+    {
+      "id": "panel-031",
+      "categoria": "Grupo y canción",
+      "filas": ["MECANO", "CANTABA HIJO", "DE LA LUNA", ""]
+    },
+    {
+      "id": "panel-032",
+      "categoria": "Canción y cantautor",
+      "filas": ["MEDITERRÁNEO", "DE JOAN MANUEL", "SERRAT", ""]
+    },
+    {
+      "id": "panel-033",
+      "categoria": "Obra de teatro y autor",
+      "filas": ["LA CASA DE", "BERNARDA ALBA", "DE LORCA", ""]
+    },
+    {
+      "id": "panel-034",
+      "categoria": "Novela y autor",
+      "filas": ["LA SOMBRA", "DEL VIENTO DE", "CARLOS RUIZ", "ZAFÓN"]
+    },
+    {
+      "id": "panel-035",
+      "categoria": "Arte surrealista",
+      "filas": ["LOS RELOJES", "BLANDOS DE", "SALVADOR DALÍ", ""]
+    },
+    {
+      "id": "panel-036",
+      "categoria": "Película y director",
+      "filas": ["EL LABERINTO", "DEL FAUNO DE", "GUILLERMO DEL", "TORO"]
+    },
+    {
+      "id": "panel-037",
+      "categoria": "Novela y autora",
+      "filas": ["NADA DE", "CARMEN", "LAFORET", ""]
+    },
+    {
+      "id": "panel-038",
+      "categoria": "Música clásica",
+      "filas": ["BEETHOVEN", "ESTRENÓ LA", "NOVENA YA", "SORDO"]
+    },
+    {
+      "id": "panel-039",
+      "categoria": "Curiosidad histórica",
+      "filas": ["LA TORRE", "EIFFEL IBA A", "SER DESMONTADA", ""]
+    },
+    {
+      "id": "panel-040",
+      "categoria": "Escultura y autor",
+      "filas": ["EL ÉXTASIS", "DE SANTA", "TERESA DE", "BERNINI"]
+    },
+    {
+      "id": "panel-041",
+      "categoria": "Obra de teatro y autor",
+      "filas": ["LUCES DE", "BOHEMIA DE", "VALLE INCLÁN", ""]
+    },
+    {
+      "id": "panel-042",
+      "categoria": "Gentilicio andaluz",
+      "filas": ["LOS DE JAÉN", "SON", "JIENNENSES", ""]
+    },
+    {
+      "id": "panel-043",
+      "categoria": "Bochorno en la calle",
+      "filas": ["SALUDAR A", "ALGUIEN QUE", "NO TE SALUDABA", "A TI"]
+    },
+    {
+      "id": "panel-044",
+      "categoria": "Curiosidad de una palabra",
+      "filas": ["MURCIÉLAGO", "TIENE LAS", "CINCO VOCALES", ""]
+    },
+    {
+      "id": "panel-045",
+      "categoria": "Escultura y autor",
+      "filas": ["EL PEINE", "DEL VIENTO", "DE EDUARDO", "CHILLIDA"]
+    },
+    {
+      "id": "panel-046",
+      "categoria": "Doble sentido",
+      "filas": ["EL RATÓN DEL", "ORDENADOR NO", "COME QUESO", ""]
+    },
+    {
+      "id": "panel-047",
+      "categoria": "Dulce y ciudad",
+      "filas": ["LAS YEMAS DE", "SANTA TERESA", "SON DE ÁVILA", ""]
+    },
+    {
+      "id": "panel-048",
+      "categoria": "Torpeza universal",
+      "filas": ["EMPUJAR LA", "PUERTA QUE", "PONE TIRAR", ""]
+    },
+    {
+      "id": "panel-049",
+      "categoria": "Obra maestra en Toledo",
+      "filas": ["EL ENTIERRO", "DEL CONDE", "DE ORGAZ", ""]
+    },
+    {
+      "id": "panel-050",
+      "categoria": "Error antes de una boda",
+      "filas": ["ESTRENAR", "ZAPATOS Y", "ACABAR CON", "TIRITAS"]
+    },
+    {
+      "id": "panel-051",
+      "categoria": "País peculiar",
+      "filas": ["BUTÁN MIDE", "LA FELICIDAD", "DE SU GENTE", ""]
+    },
+    {
+      "id": "panel-052",
+      "categoria": "Pereza doméstica",
+      "filas": ["APLASTAR LA", "BASURA POR", "NO BAJARLA", ""]
+    },
+    {
+      "id": "panel-053",
+      "categoria": "Antónimos",
+      "filas": ["LO PROLIJO", "ES LO OPUESTO", "A LO CONCISO", ""]
+    },
+    {
+      "id": "panel-054",
+      "categoria": "Película y director",
+      "filas": ["EL ÁNGEL", "EXTERMINADOR", "DE LUIS BUÑUEL", ""]
+    },
+    {
+      "id": "panel-055",
+      "categoria": "Tradición catalana",
+      "filas": ["LOS CASTELLERS", "HACEN TORRES", "HUMANAS", ""]
+    },
+    {
+      "id": "panel-056",
+      "categoria": "Extranjerismos de oficina",
+      "filas": ["HACER UN", "BRAINSTORMING", "CON EL COACH", ""]
+    },
+    {
+      "id": "panel-057",
+      "categoria": "Argumento de un clásico",
+      "filas": ["SAMSA DESPERTÓ", "SIENDO UN", "INSECTO", ""]
+    },
+    {
+      "id": "panel-058",
+      "categoria": "Ley de Murphy informática",
+      "filas": ["EL USB NUNCA", "ENTRA A LA", "PRIMERA", ""]
+    },
+    {
+      "id": "panel-059",
+      "categoria": "Comunicación isleña",
+      "filas": ["EL SILBO", "GOMERO CRUZA", "LOS BARRANCOS", ""]
+    },
+    {
+      "id": "panel-060",
+      "categoria": "Síndrome de Diógenes tecnológico",
+      "filas": ["GUARDAR CABLES", "QUE NADIE SABE", "DE QUÉ SON", ""]
+    },
+    {
+      "id": "panel-061",
+      "categoria": "Gentilicio",
+      "filas": ["LOS DE HUESCA", "SON OSCENSES", "", ""]
+    },
+    {
+      "id": "panel-062",
+      "categoria": "Refrán",
+      "filas": ["A BUEN", "ENTENDEDOR", "POCAS PALABRAS", "BASTAN"]
+    },
+    {
+      "id": "panel-063",
+      "categoria": "Queso con carácter",
+      "filas": ["EL CABRALES", "MADURA EN", "CUEVAS DE", "ASTURIAS"]
+    },
+    {
+      "id": "panel-064",
+      "categoria": "Expresión con anatomía",
+      "filas": ["HACER DE", "TRIPAS CORAZÓN", "", ""]
+    },
+    {
+      "id": "panel-065",
+      "categoria": "Ópera y compositor",
+      "filas": ["EL BARBERO", "DE SEVILLA ES", "DE ROSSINI", ""]
+    },
+    {
+      "id": "panel-066",
+      "categoria": "Fallo de memoria",
+      "filas": ["ENTRAR EN UN", "CUARTO Y", "OLVIDAR A", "QUÉ IBAS"]
+    },
+    {
+      "id": "panel-067",
+      "categoria": "Galicismos adaptados",
+      "filas": ["EL CHEF SIRVE", "EL SUFLÉ CON", "GLAMUR", ""]
+    },
+    {
+      "id": "panel-068",
+      "categoria": "Costumbre muy española",
+      "filas": ["DESPEDIRSE", "Y SEGUIR", "HABLANDO EN", "LA PUERTA"]
+    },
+    {
+      "id": "panel-069",
+      "categoria": "Novela y autora",
+      "filas": ["LOS PAZOS DE", "ULLOA DE", "EMILIA PARDO", "BAZÁN"]
+    },
+    {
+      "id": "panel-070",
+      "categoria": "Capital asiática",
+      "filas": ["ULÁN BATOR", "ES LA CAPITAL", "DE MONGOLIA", ""]
+    },
+    {
+      "id": "panel-071",
+      "categoria": "Visita nocturna a la cocina",
+      "filas": ["ABRIR LA", "NEVERA POR", "SI HAY ALGO", "NUEVO"]
+    },
+    {
+      "id": "panel-072",
+      "categoria": "Fiesta insólita de Burgos",
+      "filas": ["EL COLACHO", "SALTA SOBRE", "LOS BEBÉS", ""]
+    },
+    {
+      "id": "panel-073",
+      "categoria": "Cine mudo",
+      "filas": ["EL ACORAZADO", "POTEMKIN DE", "EISENSTEIN", ""]
+    },
+    {
+      "id": "panel-074",
+      "categoria": "Expresión con ciudad",
+      "filas": ["IRSE POR LOS", "CERROS DE", "ÚBEDA", ""]
+    },
+    {
+      "id": "panel-075",
+      "categoria": "Rareza fronteriza",
+      "filas": ["LLIVIA ES UN", "PUEBLO RODEADO", "DE FRANCIA", ""]
+    },
+    {
+      "id": "panel-076",
+      "categoria": "Sinónimos",
+      "filas": ["TACAÑO", "AGARRADO Y", "CICATERO", ""]
+    },
+    {
+      "id": "panel-077",
+      "categoria": "Cuadro y pintor",
+      "filas": ["EL JARDÍN DE", "LAS DELICIAS", "DE EL BOSCO", ""]
+    },
+    {
+      "id": "panel-078",
+      "categoria": "Despiste clásico",
+      "filas": ["BUSCAR LAS", "GAFAS LLEVANDO", "LAS PUESTAS", ""]
+    },
+    {
+      "id": "panel-079",
+      "categoria": "Palíndromo",
+      "filas": ["SÉ VERLAS", "AL REVÉS", "", ""]
+    },
+    {
+      "id": "panel-080",
+      "categoria": "Matemáticas de madrugada",
+      "filas": ["CONTAR LAS", "HORAS QUE TE", "QUEDAN DE", "SUEÑO"]
+    },
+    {
+      "id": "panel-081",
+      "categoria": "Plato marinero",
+      "filas": ["EL MARMITAKO", "LLEVA BONITO Y", "PATATAS", ""]
+    },
+    {
+      "id": "panel-082",
+      "categoria": "Biografía de un escritor",
+      "filas": ["CERVANTES", "ESTUVO", "CAUTIVO EN", "ARGEL"]
+    },
+    {
+      "id": "panel-083",
+      "categoria": "Gentilicio cordobés",
+      "filas": ["UN EGABRENSE", "ES DE CABRA", "", ""]
+    },
+    {
+      "id": "panel-084",
+      "categoria": "Obra musical y autor",
+      "filas": ["EL CONCIERTO", "DE ARANJUEZ", "DE JOAQUÍN", "RODRIGO"]
+    },
+    {
+      "id": "panel-085",
+      "categoria": "Doble sentido",
+      "filas": ["LA MUÑECA", "DEL BRAZO NO", "TIENE VESTIDOS", ""]
+    },
+    {
+      "id": "panel-086",
+      "categoria": "Cortesía en la mesa",
+      "filas": ["NADIE QUIERE", "LA ÚLTIMA", "CROQUETA", ""]
+    },
+    {
+      "id": "panel-087",
+      "categoria": "Río caprichoso",
+      "filas": ["EL GUADIANA", "APARECE Y", "DESAPARECE", ""]
+    },
+    {
+      "id": "panel-088",
+      "categoria": "Manía de peatón",
+      "filas": ["PISAR SOLO", "LAS RAYAS", "BLANCAS DEL", "PASO"]
+    },
+    {
+      "id": "panel-089",
+      "categoria": "Novela y autor",
+      "filas": ["NIEBLA DE", "MIGUEL DE", "UNAMUNO", ""]
+    },
+    {
+      "id": "panel-090",
+      "categoria": "Doble sentido",
+      "filas": ["LA PLANTA", "DEL PIE NO", "NECESITA", "RIEGO"]
+    },
+    {
+      "id": "panel-091",
+      "categoria": "Reto doméstico",
+      "filas": ["DOBLAR UNA", "SÁBANA BAJERA", "SIN LLORAR", ""]
+    },
+    {
+      "id": "panel-092",
+      "categoria": "Verso célebre",
+      "filas": ["VOLVERÁN LAS", "OSCURAS", "GOLONDRINAS", ""]
+    },
+    {
+      "id": "panel-093",
+      "categoria": "Refrán",
+      "filas": ["DIME DE QUÉ", "PRESUMES Y TE", "DIRÉ DE QUÉ", "CARECES"]
+    },
+    {
+      "id": "panel-094",
+      "categoria": "Monumento con luz propia",
+      "filas": ["LA TORRE DE", "HÉRCULES", "ALUMBRA A", "CORUÑA"]
+    },
+    {
+      "id": "panel-095",
+      "categoria": "Talento en la ducha",
+      "filas": ["CANTAR EN", "INGLÉS", "INVENTADO", ""]
+    },
+    {
+      "id": "panel-096",
+      "categoria": "Final trágico de un genio",
+      "filas": ["GAUDÍ MURIÓ", "ATROPELLADO", "POR UN TRANVÍA", ""]
+    },
+    {
+      "id": "panel-097",
+      "categoria": "Expresión con latinismo",
+      "filas": ["DAR CON EL", "QUID DE LA", "CUESTIÓN", ""]
+    },
+    {
+      "id": "panel-098",
+      "categoria": "Gentilicio salmantino",
+      "filas": ["UN", "MIROBRIGENSE", "ES DE CIUDAD", "RODRIGO"]
     }
   ]
 }
