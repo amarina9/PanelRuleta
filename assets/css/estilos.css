@@ -122,15 +122,17 @@ body {
 
 .casilla.espacio {
   background: transparent;
-  border: none;
+  border: 3px solid transparent;
   box-shadow: none;
-  width: 2.2rem;
+  color: transparent;
 }
 
 .casilla.hueco {
   background: transparent;
-  border: 2px dashed rgba(0,0,0,0.15);
+  border: 3px solid transparent;
   box-shadow: none;
+  color: transparent;
+  visibility: hidden;
 }
 
 /* Teclado */
