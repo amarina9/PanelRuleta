@@ -86,7 +86,7 @@ body {
 
 .fila {
   display: flex;
-  gap: 0.25rem;
+  gap: 0.35rem;
   justify-content: center;
   min-height: 6rem;
 }
